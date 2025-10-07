@@ -1,0 +1,29 @@
+<%# app/views/matches/leaderboard.html.erb %>
+<h1>Leaderboard</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Rank</th>
+      <th>Player</th>
+      <th>Wins</th>
+      <th>Losses</th>
+      <th>Total Matches</th>
+      <th>Win %</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @players.each_with_index do |player, index| %>
+      <tr>
+        <td><%= index + 1 %></td>
+        <td><%= player.name %></td>
+        <td><%= player.wins_count %></td>
+        <td><%= player.losses_count %></td>
+        <td><%= player.total_matches %></td>
+        <td><%= player.win_percentage %>%</td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to 'Back to Players', players_path %>

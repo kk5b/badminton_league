@@ -1,0 +1,25 @@
+<%# app/views/matches/index.html.erb %>
+<h1>Match History</h1>
+
+<%= link_to 'Record New Match', new_match_path, class: 'button' %>
+
+<table>
+  <thead>
+    <tr>
+      <th>Winner</th>
+      <th>Loser</th>
+      <th>Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @matches.each do |match| %>
+      <tr>
+        <td><%= match.winner.name %></td>
+        <td><%= match.loser.name %></td>
+        <td><%= match.created_at.strftime('%Y-%m-%d %H:%M') %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to 'Back to Players', players_path %>
